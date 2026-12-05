@@ -28,3 +28,14 @@ This repository contains Sumantra Singh's personal AI/ML engineering portfolio. 
 - Use responsive layouts, semantic HTML, clear keyboard focus, descriptive links and accessible state. Exclude decorative graphics from the accessibility tree and respect the user's reduced-motion setting in CSS and JavaScript. Keep pointer-only effects limited to fine pointers.
 - Keep TypeScript strict and use named component exports, type-only imports and descriptive names. Match the existing single-quote, no-semicolon style. Use Oxlint for linting.
 - Run `npm run lint` and `npm run build` after changes. Check deep links, keyboard navigation and mobile layout when changing navigation.
+
+## Publication and maintenance
+
+- Public portfolio: https://portfolio-zeta-fawn-32.vercel.app/
+- Public repository: https://github.com/Sumant915/Portfolio
+- Vercel production branch: `main`
+- Keep Vercel preview deployments and unconfigured builds noindexed. Set `PORTFOLIO_SITE_URL` only to an exact verified public HTTPS URL.
+- GitHub pushes to `main` trigger the existing Vercel production deployment.
+- Run `npm ci`, `npm run lint`, `npm test`, and `npm run build` before approval and publication.
+- Never stage `node_modules/`, `dist/`, `.env*` files, private resume PDFs, credentials, or temporary screenshots.
+- The private resume remains outside Git and `dist/`; preserve the exact-fingerprint approval gate in `build/portfolioAssets.ts`.

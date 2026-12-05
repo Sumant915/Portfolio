@@ -2,6 +2,15 @@
 
 Personal portfolio for Sumantra Singh, an aspiring AI/ML engineer and B.Tech CSE (Artificial Intelligence and Machine Learning) student at LNCT Bhopal.
 
+## Public deployment
+
+- Live portfolio: https://portfolio-zeta-fawn-32.vercel.app/
+- GitHub repository: https://github.com/Sumant915/Portfolio
+- Production platform: Vercel Hobby
+- Production branch: `main`
+
+The Vercel project is connected to the GitHub repository. Approved pushes to `main` trigger an automatic production deployment.
+
 ## Local development
 
 Use Node.js 24 and npm. From the project root, run:
@@ -19,6 +28,19 @@ npm test          # Local assistant retrieval and resume approval checks
 npm run build     # TypeScript checks and Vite production build into dist/
 npm run preview   # Serve the production build locally
 ```
+
+## Production deployment
+
+Vercel is configured with the Vite framework preset, repository root, `npm ci` installation, `npm run build` build, and `dist/` output.
+
+Set `PORTFOLIO_SITE_URL` to the exact verified public HTTPS origin before a public SEO-enabled deployment:
+
+```powershell
+vercel env add PORTFOLIO_SITE_URL production
+vercel --prod --yes --name portfolio
+```
+
+The live build uses `PORTFOLIO_SITE_URL=https://portfolio-zeta-fawn-32.vercel.app/`. Builds without a valid public URL remain `noindex, follow` and omit the canonical URL and sitemap.
 
 ## Architecture
 
