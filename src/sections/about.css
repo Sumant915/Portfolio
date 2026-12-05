@@ -1,0 +1,313 @@
+@layer components {
+  .about-section {
+    padding-block: clamp(2.25rem, 6vw, 5rem) clamp(2.5rem, 5vw, 4.5rem);
+    background:
+      radial-gradient(ellipse at 80% 12%, rgb(178 125 133 / 8%), transparent 49%),
+      radial-gradient(ellipse at 2% 57%, rgb(176 124 132 / 5%), transparent 38%);
+  }
+
+  .about-heading {
+    max-width: 39rem;
+    margin-bottom: clamp(1.3rem, 3vw, 2.2rem);
+  }
+
+  .about-kicker {
+    margin-bottom: 0.6rem;
+    color: var(--color-accent);
+    font: 600 0.875rem/1.4 var(--font-mono);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .about-heading h2 {
+    margin-bottom: 0.75rem;
+    color: #f7e1d9;
+    font-size: clamp(2.15rem, 5.25vw, 4.55rem);
+    font-weight: 750;
+    line-height: 1.03;
+    letter-spacing: -0.065em;
+    text-wrap: balance;
+  }
+
+  .about-heading p:last-child {
+    color: var(--color-muted);
+    font-size: clamp(1rem, 1.5vw, 1.13rem);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(0.75rem, 1.4vw, 1.1rem);
+  }
+
+  .about-card.surface-card {
+    --card-fill: linear-gradient(140deg, #271f2a, #1f1923 68%);
+    --card-edge: linear-gradient(130deg, #573b4f, #3a293a 52%, #432e40);
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    padding: clamp(0.95rem, 2.6vw, 1.65rem);
+    border: 1px solid transparent;
+    background: var(--card-fill) padding-box, var(--card-edge) border-box;
+    overflow-wrap: anywhere;
+  }
+
+  .about-card.about-intro {
+    --card-fill: linear-gradient(145deg, #2c222f, #1f1923 74%);
+    --card-edge: linear-gradient(130deg, #664759, #412d3f 58%, #402d3f);
+  }
+
+  .about-card.about-education {
+    border-color: #5b3e52;
+    background: linear-gradient(142deg, rgb(48 36 50 / 84%), rgb(33 27 37 / 93%));
+    backdrop-filter: blur(12px);
+  }
+
+  .about-card.about-education::after {
+    position: absolute;
+    z-index: -1;
+    inset: 1px;
+    border-radius: inherit;
+    background: radial-gradient(ellipse at 84% 12%, rgb(178 125 133 / 13%), transparent 58%);
+    pointer-events: none;
+    content: "";
+  }
+
+  .about-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.72rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .about-card-heading .tile-icon { flex: none; }
+
+  .about-card .about-card-heading h3,
+  .academic-journey .about-card-heading h3 {
+    color: var(--color-ink);
+    font-size: clamp(1.12rem, 1.75vw, 1.37rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+  }
+
+  .about-card p {
+    max-width: 64ch;
+    line-height: 1.6;
+  }
+
+  .about-card p + p { margin-top: 0.55rem; }
+
+  .about-education .about-institution {
+    color: var(--color-ink);
+    font-size: clamp(1.25rem, 2.35vw, 1.72rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+  }
+
+  .about-education p + p { margin-top: 0.25rem; }
+
+  .about-graduation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.3rem 1rem;
+    margin-top: 0.9rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid #51364b;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+  }
+
+  .about-graduation strong,
+  .academic-step-graduation h4 { color: #dc9a98; }
+
+  .about-graduation strong {
+    font: 650 1.2rem/1.2 var(--font-mono);
+  }
+
+  .about-list,
+  .about-method {
+    display: grid;
+    gap: 0.42rem;
+    margin-top: 0.72rem;
+    color: var(--color-ink);
+  }
+
+  .about-list { padding-inline-start: 1.06rem; list-style: disc; }
+  .about-method { padding-inline-start: 1.48rem; list-style: decimal; }
+  .about-list li, .about-method li { padding-inline-start: 0.15rem; }
+  .about-list li::marker { color: var(--color-accent); }
+  .about-method li::marker { color: #e7aca8; font: 600 0.875rem var(--font-mono); }
+
+  .about-project-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-top: 0.45rem;
+    color: #e6aaa6;
+    font-size: 0.9rem;
+    font-weight: 650;
+    text-decoration: underline;
+    text-decoration-color: rgb(176 124 132 / 45%);
+    text-underline-offset: 0.25em;
+  }
+
+  .about-project-link:hover { text-decoration-color: currentColor; }
+
+  .about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.48rem;
+  }
+
+  .about-tags .interest-chip {
+    max-width: 100%;
+    background: #231c27;
+    border-color: #51374b;
+  }
+
+  .academic-journey {
+    margin-top: clamp(1rem, 3vw, 1.6rem);
+    padding: clamp(0.95rem, 2.6vw, 1.65rem);
+    border: 1px solid #473044;
+    border-radius: var(--radius-panel);
+    background: linear-gradient(120deg, #231c27, #1f1923 72%);
+  }
+
+  .academic-timeline {
+    position: relative;
+    display: grid;
+    gap: 1.25rem;
+    padding-inline-start: 1.45rem;
+    margin-top: 1.22rem;
+  }
+
+  .academic-timeline::before {
+    position: absolute;
+    inset: 0.44rem auto 0.7rem 0.23rem;
+    width: 1px;
+    background: linear-gradient(var(--color-accent), var(--color-secondary) 56%, var(--color-success));
+    transform-origin: top center;
+    content: "";
+  }
+
+  .academic-step { position: relative; min-width: 0; overflow-wrap: anywhere; }
+  .academic-step-specialization { --milestone-color: var(--color-accent); }
+  .academic-step-participation { --milestone-color: #db9998; }
+  .academic-step-graduation { --milestone-color: var(--color-success); }
+
+  .academic-step::before {
+    position: absolute;
+    inset: 0.37rem auto auto -1.44rem;
+    width: 0.52rem;
+    height: 0.52rem;
+    border: 0.11rem solid var(--milestone-color);
+    border-radius: 50%;
+    background: #251d28;
+    box-shadow: 0 0 0 0.25rem #251d28;
+    content: "";
+  }
+
+  .academic-label {
+    margin-bottom: 0.3rem;
+    color: var(--color-muted);
+    font: 600 0.875rem/1.4 var(--font-mono);
+  }
+
+  .academic-step h4 { font-size: 1.05rem; font-weight: 700; line-height: 1.35; }
+  .academic-detail { margin-top: 0.2rem; color: var(--color-muted); }
+
+  @media (min-width: 39rem) {
+    .about-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 48rem) {
+    .academic-timeline {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(0.75rem, 3vw, 2.5rem);
+      padding: 1.3rem 0 0;
+    }
+
+    .academic-timeline::before {
+      inset: 0.24rem 0.55rem auto 0.3rem;
+      width: auto;
+      height: 1px;
+      background: linear-gradient(90deg, var(--color-accent), var(--color-secondary) 52%, var(--color-success));
+      transform-origin: left center;
+    }
+
+    .academic-step::before { inset: -1.3rem auto auto 0; }
+  }
+
+  @media (min-width: 64rem) {
+    .about-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .about-intro { grid-column: span 7; }
+    .about-education { grid-column: span 5; }
+    .about-career, .about-building, .about-mindset { grid-column: span 4; }
+
+    .about-card.about-exploring {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.7rem 1.45rem;
+      grid-column: 1 / -1;
+      padding-block: 0.95rem;
+    }
+
+    .about-exploring .about-card-heading { margin-bottom: 0; }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .about-card:hover {
+      border-color: rgb(218 151 150 / 25%);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .about-grid > .about-card { transition: border-color 180ms ease; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-about-visible] {
+      animation: about-reveal 430ms var(--about-delay, 0ms) ease-out both;
+    }
+
+    .about-card:nth-child(2), .about-card:nth-child(4) { --about-delay: 60ms; }
+    .about-card:nth-child(5) { --about-delay: 120ms; }
+
+    .academic-journey[data-about-visible] .academic-timeline::before {
+      animation: timeline-draw-vertical 730ms 110ms ease-out both;
+    }
+  }
+
+  @media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+    .academic-journey[data-about-visible] .academic-timeline::before {
+      animation-name: timeline-draw-horizontal;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .about-card.surface-card { border-color: CanvasText; }
+    .academic-timeline::before { background: CanvasText; }
+    .academic-step::before { border-color: CanvasText; }
+  }
+
+  @keyframes about-reveal {
+    from { opacity: 0.68; translate: 0 0.55rem; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @keyframes timeline-draw-vertical {
+    from { scale: 1 0; }
+    to { scale: 1 1; }
+  }
+
+  @keyframes timeline-draw-horizontal {
+    from { scale: 0 1; }
+    to { scale: 1 1; }
+  }
+}

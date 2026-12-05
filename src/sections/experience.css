@@ -1,0 +1,313 @@
+@layer components {
+  #experience {
+    background: radial-gradient(ellipse at 90% 16%, rgb(178 125 133 / 8%), transparent 43%);
+  }
+
+  .experience-label, .experience-sprint-label {
+    font: 650 0.875rem/1.4 var(--font-mono);
+    letter-spacing: 0.06em;
+  }
+
+  .experience-content { display: grid; gap: clamp(1.3rem, 3vw, 2.1rem); }
+
+  .experience-overview.surface-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 2.3rem);
+    padding: clamp(1rem, 3.4vw, 2.1rem);
+    border-color: transparent;
+    background:
+      linear-gradient(145deg, #2b212e, #211b25 76%) padding-box,
+      linear-gradient(120deg, #5f4255, #412d3f 43%, #5b3e52) border-box;
+  }
+
+  .experience-program { min-width: 0; }
+
+  .experience-program-meta, .experience-date, .experience-tech {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.52rem;
+  }
+
+  .experience-program-meta { gap: 0.72rem; margin-bottom: 0.85rem; }
+
+  .experience-overview .experience-program h3 {
+    font-size: clamp(1.46rem, 3vw, 2.34rem);
+    line-height: 1.12;
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+  }
+
+  .experience-program .experience-team {
+    margin-top: 0.58rem;
+    color: #eab1ac;
+    font-weight: 650;
+  }
+
+  .experience-program .experience-date { margin-top: 0.45rem; font-size: 0.875rem; }
+  .experience-date svg { color: #e7aca8; }
+  .experience-program .experience-program-description { max-width: 52ch; margin-top: 0.95rem; line-height: 1.65; }
+
+  .experience-project {
+    min-width: 0;
+    padding: clamp(0.85rem, 2vw, 1.25rem);
+    border: 1px solid #4f354a;
+    border-radius: 0.78rem;
+    background: linear-gradient(155deg, rgb(69 47 66 / 45%), rgb(30 24 34 / 87%) 77%);
+  }
+
+  .experience-project .experience-label { color: #ebb3ae; margin: 0 0 0.5rem; }
+
+  .experience-project h4 {
+    color: var(--color-ink);
+    font-size: clamp(1.35rem, 2.4vw, 1.82rem);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.035em;
+  }
+
+  .experience-project .experience-project-title { margin-block: 0.35rem 0.52rem; color: var(--color-ink); }
+  .experience-tech { margin-top: 0.85rem; }
+  .experience-tech .interest-chip { padding: 0.29rem 0.59rem; background: rgb(32 26 35 / 70%); }
+
+  .experience-repository.button {
+    max-width: 100%;
+    margin-top: 0.88rem;
+    background: #2e2331;
+    text-align: center;
+  }
+
+  .experience-repository svg { flex: none; }
+
+  .experience-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.5rem, 1.4vw, 1rem);
+  }
+
+  .experience-metric {
+    min-width: 0;
+    padding: clamp(0.72rem, 1.65vw, 1.2rem);
+    border: 1px solid var(--color-line);
+    border-radius: 0.78rem;
+    background: #231c27;
+    overflow-wrap: anywhere;
+  }
+
+  .experience-metric dt { margin-bottom: 0.35rem; color: var(--color-muted); font-size: 0.875rem; }
+  .experience-metric dd { color: #efbeb9; font-size: clamp(1.02rem, 2vw, 1.5rem); font-weight: 700; line-height: 1.18; }
+
+  .experience-data-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    margin: 0.66rem 0 0;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+  }
+
+  .experience-data-note svg { flex: none; margin-top: 0.15rem; color: #dfa09d; }
+
+  .experience-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.3rem, 3vw, 2.05rem); }
+
+  .experience-timeline h3,
+  .experience-contributions .surface-card h3,
+  .experience-competencies h3 {
+    color: var(--color-ink);
+    font-size: clamp(1.26rem, 2.6vw, 1.8rem);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.035em;
+  }
+
+  .experience-timeline h3, .experience-competencies h3 { margin-bottom: 0.94rem; }
+
+  .experience-sprints {
+    --sprint-marker-gutter: 1.4rem;
+    display: grid;
+    gap: 0.66rem;
+    padding-inline-start: var(--sprint-marker-gutter);
+  }
+
+  .experience-sprint {
+    position: relative;
+    min-width: 0;
+    --sprint-color: #a1727e;
+  }
+
+  .experience-sprint[data-status="completed"] { --sprint-color: var(--color-success); }
+  .experience-sprint[data-status="upcoming"] { --sprint-color: #d99695; }
+
+  .experience-sprint::before,
+  .experience-sprint:not(:last-child)::after {
+    position: absolute;
+    pointer-events: none;
+    content: "";
+  }
+
+  .experience-sprint::before {
+    z-index: 1;
+    inset: 1.23rem auto auto calc(0.1rem - var(--sprint-marker-gutter));
+    width: 0.55rem;
+    height: 0.55rem;
+    border: 2px solid var(--sprint-color);
+    border-radius: 50%;
+    background: var(--color-base);
+  }
+
+  .experience-sprint[data-status="completed"]::before { background: var(--sprint-color); }
+
+  .experience-sprint:not(:last-child)::after {
+    inset: 1.47rem auto -2.17rem calc(0.35rem - var(--sprint-marker-gutter));
+    width: 1px;
+    background: linear-gradient(var(--sprint-color), #5a3d51);
+    transform-origin: top center;
+  }
+
+  .experience-sprint details {
+    border: 1px solid var(--color-line);
+    border-radius: 0.76rem;
+    background: #221b26;
+  }
+
+  .experience-sprint details[open] { border-color: #593d51; }
+
+  .experience-sprint summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.6rem;
+    row-gap: 0.32rem;
+    min-height: 2.75rem;
+    padding: 0.73rem clamp(0.63rem, 1.5vw, 0.95rem);
+    border-radius: inherit;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .experience-sprint summary::-webkit-details-marker { display: none; }
+  .experience-sprint summary:focus-visible { outline-offset: 2px; }
+  .experience-sprint-label { grid-area: 1 / 1; color: #e2a5a2; }
+  .experience-sprint-title { grid-area: 2 / 1 / 3 / -1; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+  .experience-sprint summary .experience-status { grid-area: 3 / 1; justify-self: start; }
+  .experience-sprint-chevron { grid-area: 1 / 2; justify-self: end; color: var(--color-muted); }
+  .experience-sprint details[open] .experience-sprint-chevron { rotate: 180deg; }
+
+  .experience-status {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    border: 1px solid #583c50;
+    border-radius: 0.4rem;
+    padding: 0.14rem 0.48rem;
+    color: #e2a4a1;
+    background: #302432;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .experience-status-completed, .experience-status-ongoing {
+    border-color: rgb(121 85 102 / 35%);
+    color: #de9e9c;
+    background: rgb(121 85 102 / 9%);
+  }
+
+  .experience-status-upcoming {
+    border-color: rgb(178 125 133 / 52%);
+    color: #efbeb9;
+    background: rgb(178 125 133 / 14%);
+  }
+
+  .experience-sprint-body { padding: 0.78rem clamp(0.7rem, 1.7vw, 1rem) 0.9rem; border-top: 1px solid var(--color-line); }
+  .experience-sprint-body .experience-label { margin-bottom: 0.52rem; color: var(--color-muted); }
+  .experience-sprint-body ul, .experience-competency ul { display: grid; gap: 0.2rem; padding-inline-start: 1.08rem; list-style: disc; }
+  .experience-sprint-body li::marker, .experience-competency li::marker { color: #e0a19e; }
+
+  .experience-sprint-note {
+    margin-top: 0.72rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--color-line);
+    color: #e6aba7;
+    font-size: 0.875rem;
+  }
+
+  .experience-contributions .surface-card {
+    border-color: #50354a;
+    padding: clamp(0.93rem, 2.25vw, 1.5rem);
+    background: linear-gradient(132deg, #2e2330, #221b25 77%);
+  }
+
+  .experience-contributions h3 { margin-block: 0.73rem 0.92rem; }
+
+  .experience-contribution + .experience-contribution {
+    margin-top: 0.71rem;
+    padding-top: 0.71rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .experience-contribution dt { color: #f4d5ce; font-weight: 700; }
+  .experience-contribution dd { margin-top: 0.2rem; color: var(--color-muted); }
+
+  .experience-competency-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.72rem; }
+
+  .experience-competency.surface-card { min-width: 0; overflow-wrap: anywhere; }
+  .experience-competency h4 { margin-block: 0.65rem 0.46rem; font-size: 1.02rem; font-weight: 700; line-height: 1.3; }
+  .experience-competency li { color: var(--color-muted); font-size: 0.875rem; }
+
+  @media (min-width: 32rem) {
+    .experience-sprint summary { grid-template-columns: minmax(0, 1fr) auto auto; }
+    .experience-sprint-title { grid-area: 2 / 1 / 3 / -1; }
+    .experience-sprint summary .experience-status { grid-area: 1 / 2; }
+    .experience-sprint-chevron { grid-area: 1 / 3; }
+    .experience-competency-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .experience-competency:last-child { grid-column: 1 / -1; }
+  }
+
+  @media (min-width: 48rem) {
+    .experience-overview.surface-card { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
+    .experience-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .experience-competency-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .experience-competency { grid-column: span 2; }
+    .experience-competency:nth-last-child(-n + 2) { grid-column: span 3; }
+  }
+
+  @media (min-width: 60rem) {
+    .experience-body { grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr); align-items: start; }
+  }
+
+  @media (min-width: 72rem) {
+    .experience-competency-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .experience-competency, .experience-competency:nth-last-child(-n + 2) { grid-column: auto; }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .experience-sprint summary:hover { background: rgb(201 139 142 / 7%); }
+    .experience-competency.surface-card:hover { border-color: #6f4e60; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #experience [data-experience-visible] { animation: experience-enter 420ms var(--experience-delay, 0ms) ease-out both; }
+    .experience-metric:nth-child(even), .experience-competency:nth-child(even) { --experience-delay: 85ms; }
+    .experience-timeline[data-experience-visible] .experience-sprint:not(:last-child)::after {
+      animation: experience-connector 690ms 100ms ease-out both;
+    }
+    .experience-sprint-chevron { transition: rotate 160ms ease; }
+    .experience-competency.surface-card { transition: border-color 180ms ease; }
+  }
+
+  @media (forced-colors: active) {
+    .experience-overview.surface-card, .experience-sprint::before { border-color: CanvasText; }
+    .experience-sprint:not(:last-child)::after { background: CanvasText; }
+  }
+
+  @keyframes experience-enter {
+    from { opacity: 0.72; translate: 0 0.5rem; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @keyframes experience-connector {
+    from { scale: 1 0; }
+    to { scale: 1 1; }
+  }
+}

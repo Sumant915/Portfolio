@@ -1,0 +1,234 @@
+@layer components {
+  .site-header[data-scrolled] {
+    background: rgb(22 18 25 / 97%);
+    border-bottom-color: #4d3448;
+    box-shadow: 0 0.6rem 1.6rem rgb(13 11 15 / 28%);
+  }
+
+  .page-progress {
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    pointer-events: none;
+  }
+
+  .page-progress > div {
+    height: 100%;
+    background: linear-gradient(90deg, #b07c84, #dc9b99 65%, #d19090);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .desktop-nav { position: relative; }
+  .site-header .desktop-nav a[aria-current] { background: rgb(176 124 132 / 6%); }
+  .nav-indicator {
+    position: absolute;
+    inset: auto auto 0 0;
+    width: var(--nav-width, 0px);
+    height: 2px;
+    translate: var(--nav-start, 0px) 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #dc9b99, #d69392);
+    pointer-events: none;
+  }
+
+  .site-header .nav-links a:hover { background: #2a212d; }
+  .site-header .nav-links a:focus-visible { outline-offset: 2px; }
+  .site-header .mobile-panel a[aria-current] { box-shadow: inset 2px 0 var(--color-accent); }
+
+  .mobile-shell .mobile-panel {
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 -0.45rem;
+    pointer-events: none;
+  }
+
+  .mobile-shell[data-open="true"] .mobile-panel {
+    visibility: visible;
+    opacity: 1;
+    translate: 0 0;
+    pointer-events: auto;
+  }
+
+  .floating-top.button {
+    position: fixed;
+    z-index: 8;
+    inset-inline-end: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    width: 2.9rem;
+    min-height: 2.9rem;
+    padding: 0;
+    border-color: #6c4c5e;
+    border-radius: 0.78rem;
+    background: #2f2432;
+    color: #eab0ac;
+    box-shadow: 0 0.6rem 1.35rem rgb(14 12 17 / 38%);
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+
+  .floating-top[data-visible] { visibility: visible; opacity: 1; translate: 0 0; }
+
+  @media (max-width: 47.99rem) {
+    .site-header .header-inner { padding-inline-end: 3.35rem; }
+
+    .floating-top.button {
+      z-index: 11;
+      top: calc((var(--header-height) - 2.9rem) / 2);
+      bottom: auto;
+      box-shadow: none;
+    }
+
+    .site-header:has(.mobile-shell[data-open="true"]) + .floating-top { visibility: hidden; }
+  }
+
+  @media (max-width: 22rem) {
+    .menu-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .menu-toggle.button { padding-inline: 0.67rem; }
+  }
+
+  .feature-heading::after, .about-heading::after, #contact .section-title::after {
+    display: block;
+    width: min(7rem, 55%);
+    height: 2px;
+    margin-top: 1rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ce8e8f, #be8489 68%, transparent);
+    transform-origin: left;
+    content: "";
+  }
+
+  .surface-card[data-spotlight] { position: relative; isolation: isolate; }
+
+  .hero-atmosphere {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    overflow: clip;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .hero-atmosphere::before {
+    position: absolute;
+    inset: -2rem;
+    background:
+      radial-gradient(ellipse at 19% 61%, rgb(176 124 132 / 7%), transparent 56%),
+      radial-gradient(ellipse at 77% 25%, rgb(178 125 133 / 16%), transparent 57%);
+    translate: 0 var(--hero-drift, 0px);
+    content: "";
+  }
+
+  .home-panel[data-lit][data-playing="true"]::before { opacity: 1; }
+  .hero-network[data-offscreen] :is(.hero-orbit, .hero-satellite span) { animation-play-state: paused; }
+
+  .project-card-actions .project-open-case.button { border-color: #825c6c; color: #f2cdc7; background: linear-gradient(130deg, #483144, #452f42); }
+  .project-card-actions .project-open-case.button:hover { border-color: #de9d9b; }
+  .project-card-content .project-tech-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .project-card-content .project-tech-button:hover { border-color: #b98188; color: #f1c6c0; }
+  .project-card-content .project-tech-button:focus-visible { outline-offset: 2px; }
+  .project-dialog-content .project-tags [data-selected] {
+    border-color: #de9d9b;
+    background: #452f42;
+    color: #f3d3cc;
+  }
+
+  .project-stack-title { scroll-margin-top: 1rem; }
+
+  .developer-distribution { height: 0.62rem; }
+  .developer-distribution span + span { border-inline-start: 2px solid #261e29; }
+  .developer-status[data-state="error"] { color: #ebc2a1; }
+  .developer-status[data-state="error"] time { color: var(--color-muted); }
+  .developer-status time { color: #e9afab; }
+
+  @media (pointer: coarse) {
+    .project-card-content .project-tech-button { min-height: 2.75rem; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header { transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
+    .nav-indicator { transition: translate 260ms cubic-bezier(.2,.75,.25,1), width 260ms cubic-bezier(.2,.75,.25,1); }
+    .mobile-shell .mobile-panel { transition: opacity 170ms ease, translate 190ms ease, visibility 0s linear 190ms; }
+    .mobile-shell[data-open="true"] .mobile-panel { transition-delay: 0s; }
+    .floating-top.button { transition: opacity 140ms ease, translate 165ms ease, visibility 0s linear 165ms; }
+    .floating-top[data-visible] { transition-delay: 0s; }
+    .button:where(:not(:disabled):not([aria-disabled="true"])):active { scale: 0.975; }
+
+    [data-heading-visible] > :is(h2, p), #contact .section-title[data-heading-visible] {
+      animation: portfolio-heading 450ms ease-out both;
+    }
+
+    [data-heading-visible] > p:last-child { animation-delay: 65ms; }
+    [data-heading-visible]::after { animation: portfolio-divider 650ms 90ms ease-out both; }
+    .home-panel[data-playing="true"] .hero-atmosphere::before { animation: portfolio-ambient 3.5s ease-out both; }
+    .project-dialog[open] { animation: portfolio-dialog-in 190ms ease-out both; }
+    .project-dialog[open]::backdrop { animation: portfolio-backdrop-in 165ms ease both; }
+    .project-dialog[open][data-closing] { animation: portfolio-dialog-out 150ms ease-in both; }
+    .project-dialog[open][data-closing]::backdrop { animation: portfolio-backdrop-out 150ms ease-in both; }
+    .developer-metric-value, .developer-solved-total strong, .developer-breakdown dl dd { animation: portfolio-heading 260ms ease-out both; }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .surface-card[data-spotlight]::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      opacity: 0;
+      border-radius: inherit;
+      background: radial-gradient(13rem circle at var(--spot-x, 50%) var(--spot-y, 50%), rgb(213 146 146 / 11%), transparent 82%);
+      transition: opacity 170ms ease;
+      pointer-events: none;
+      content: "";
+    }
+
+    .surface-card[data-spotlight][data-lit] { box-shadow: 0 0.65rem 1.6rem rgb(14 12 17 / 25%); }
+    .surface-card[data-spotlight][data-lit]::before { opacity: 1; }
+    .button[data-magnetic] { translate: var(--magnet-x, 0px) var(--magnet-y, 0px); transition: translate 140ms ease, scale 120ms ease, border-color 160ms, background-color 160ms; }
+    .project-tile { transition: translate 200ms ease; }
+    .project-tile:hover { translate: 0 -3px; }
+    .project-artwork svg { transition: scale 440ms ease, translate 440ms ease; }
+    .project-tile:hover .project-artwork svg { scale: 1.035; translate: 0 -2px; }
+    .project-card-content .project-tech-button { transition: border-color 160ms ease, color 160ms ease; }
+  }
+
+  @media (forced-colors: active) {
+    .nav-indicator, .page-progress > div { background: Highlight; }
+    .floating-top.button { border-color: ButtonText; }
+  }
+
+  @keyframes portfolio-heading {
+    from { opacity: 0.72; translate: 0 0.38rem; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @keyframes portfolio-divider {
+    from { opacity: 0.28; scale: 0.35 1; }
+    to { opacity: 1; scale: 1 1; }
+  }
+
+  @keyframes portfolio-ambient {
+    from { opacity: 0.46; transform: scale(1.12) translateX(-1%); }
+    to { opacity: 1; transform: scale(1) translateX(0); }
+  }
+
+  @keyframes portfolio-dialog-in {
+    from { opacity: 0; translate: 0 0.45rem; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @keyframes portfolio-dialog-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+
+  @keyframes portfolio-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes portfolio-backdrop-out { from { opacity: 1; } to { opacity: 0; } }
+}
