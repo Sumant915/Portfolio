@@ -75,7 +75,18 @@
     max-width: 100%;
     margin-top: 0.88rem;
     background: #2e2331;
+    border-color: #b68a95;
+    color: #f3e8de;
     text-align: center;
+  }
+
+  .experience-repository.button:hover,
+  .experience-repository.button:visited,
+  .experience-repository.button:active,
+  .experience-repository.button:focus-visible {
+    background: #3a2a3d;
+    border-color: #efb3aa;
+    color: #fff3e9;
   }
 
   .experience-repository svg { flex: none; }

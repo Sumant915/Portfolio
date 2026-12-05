@@ -48,12 +48,29 @@
     pointer-events: none;
   }
 
-  .hero-art img {
+  .hero-artwork {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+  }
+
+  .hero-artwork svg {
     width: 100%;
     max-height: 100%;
     height: auto;
     object-fit: contain;
     rotate: -7deg;
+    transform-origin: center;
+  }
+
+  .hero-artwork .data-flow {
+    transform-origin: center;
+  }
+
+  .hero-artwork .data-diamonds {
+    transform-origin: center;
+    transform-box: fill-box;
   }
 
   .hero-art figcaption, .hero-motion-control.button {
@@ -73,9 +90,20 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .hero-art img { animation: artwork-drift 14s ease-in-out infinite alternate; animation-play-state: paused; }
-    .hero-art[data-playing="true"] img { animation-play-state: running; }
+    .hero-artwork svg { animation: artwork-drift 14s ease-in-out infinite alternate; animation-play-state: paused; }
+    .hero-artwork .data-flow { animation: artwork-flow 5.5s linear infinite; animation-play-state: paused; }
+    .hero-artwork .data-diamonds { animation: artwork-transform 8s ease-in-out infinite alternate; animation-play-state: paused; }
+    .hero-art[data-playing="true"] :is(svg, .data-flow, .data-diamonds) { animation-play-state: running; }
     @keyframes artwork-drift { to { translate: -0.32rem -0.48rem; } }
+    @keyframes artwork-flow {
+      0% { transform: translate(-0.35rem, 0.1rem); opacity: 0.78; }
+      50% { transform: translate(0.25rem, -0.2rem); opacity: 1; }
+      100% { transform: translate(0.35rem, 0.12rem); opacity: 0.78; }
+    }
+    @keyframes artwork-transform {
+      0% { transform: scale(0.995) translateY(0); opacity: 0.82; }
+      100% { transform: scale(1.012) translateY(-0.22rem); opacity: 1; }
+    }
   }
 
   @media (max-width: 51.25rem) {
@@ -84,7 +112,7 @@
     .home h1 { font-size: clamp(3rem, 14vw, 7.2rem); margin-block: 0.9rem 1rem; }
     .home h1 span { margin-inline-start: 8%; }
     .hero-art { position: relative; inset: auto; margin: 0 -4% 0 5%; }
-    .hero-art img { rotate: none; width: 100%; max-height: clamp(13rem, 61vw, 22rem); }
+    .hero-artwork svg { rotate: none; width: 100%; max-height: clamp(13rem, 61vw, 22rem); }
     .hero-art figcaption { position: static; padding-block: 0.1rem 0.9rem; }
     .hero-motion-control.button { position: static; margin: 0 auto 0.75rem 0; }
     .hero-actions .button { padding-inline: 0.53rem; }

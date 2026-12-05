@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowDownToLine, Pause, Play } from 'lucide-react'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import artwork from '../assets/data-transformations.svg'
+import artwork from '../assets/data-transformations.svg?raw'
 import { Container } from '../components/layout/Container'
 import { Button } from '../components/ui/Button'
 import { profile } from '../data/profile'
@@ -21,8 +21,10 @@ export function Home() {
   const [firstName, ...surname] = profile.name.split(' ')
   const [paused, setPaused] = useState(false)
   const [inView, setInView] = useState(false)
+  const [documentHidden, setDocumentHidden] = useState(() => document.hidden)
   const section = useRef<HTMLElement>(null)
   const reducedMotion = useSyncExternalStore(subscribeToMotionPreference, prefersReducedMotion, () => true)
+  const playing = !paused && !reducedMotion && inView && !documentHidden
 
   useEffect(() => {
     if (!section.current || reducedMotion || typeof IntersectionObserver === 'undefined') return
@@ -30,6 +32,14 @@ export function Home() {
     observer.observe(section.current)
     return () => observer.disconnect()
   }, [reducedMotion])
+
+  useEffect(() => {
+    function updateVisibility() {
+      setDocumentHidden(document.hidden)
+    }
+    document.addEventListener('visibilitychange', updateVisibility)
+    return () => document.removeEventListener('visibilitychange', updateVisibility)
+  }, [])
 
   return (
     <section id="home" aria-labelledby="home-title" className="home" tabIndex={-1} ref={section}>
@@ -53,8 +63,12 @@ export function Home() {
             {profile.socials.map(({ label, href }) => <li key={label}><a href={href}>{label}</a></li>)}
           </ul>
         </div>
-        <figure className="hero-art" data-playing={!paused && !reducedMotion && inView}>
-          <img src={artwork} alt="" width="570" height="480" fetchPriority="high" />
+        <figure className="hero-art" data-playing={playing}>
+          <div
+            className="hero-artwork"
+            aria-hidden="true"
+            dangerouslySetInnerHTML={{ __html: artwork }}
+          />
           <figcaption>Data transformations · illustrative study</figcaption>
         </figure>
         {!reducedMotion && (
